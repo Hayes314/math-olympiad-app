@@ -1,7 +1,7 @@
 # 香港奧數練習 App — 開發計畫 v1.0
 
 > 依據筆記與 121 個課題大綱整理。純前端靜態網站。
-> 附件：[curriculum.json](curriculum.json)（121 課題，機器可讀）
+> 附件：[curriculum.json](docs/content/curriculum.json)（121 課題，機器可讀）
 
 ## 0. 摘要
 
@@ -63,7 +63,7 @@
 目錄：
 
 ```
-app/
+docs/
   index.html
   css/  base.css  theme.css
   js/
@@ -75,8 +75,8 @@ app/
     ui/       topic.js  quiz.js  result.js  review.js  settings.js
     store/    store.js  migrations.js
   content/
-    curriculum.json
-    topics/   g1.logic.balance.json  …  (每課題一檔)
+    content/curriculum.json
+    content/topics/   g1.logic.balance.json  …  (每課題一檔)
     figures/  g1.geo.count-figures.svg  …
     i18n/zh-HK.json
   test/   *.test.js（node --test）

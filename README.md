@@ -1,45 +1,59 @@
 # 香港奧數練習 App
 
-小一至中三（香港）奧數學習與溫習網頁。純前端，離線可用。
+小一至中三（香港）奧數學習與溫習網頁。純前端，免安裝。
 
-## 狀態
+## 功能
 
-規劃階段。開發計畫見 [PLAN.md](PLAN.md)。
+- 121 個課題，分 9 個年級、5 大板塊（邏輯、代數、數論、幾何、組合）
+- 每課題：講解、提示、練習（預設 8 題，可選 6/8/10）
+- 隨機出題：數值與題型每次不同，同 seed 可重現
+- 兩種作答：直接輸入或選擇題（約 4 成選擇題）
+- 數學鍵盤：`∠ △ □ √ ° π` 等符號一按即入
+- 即時批改＋逐步詳解；75% 合格，合格才可進入下一課
+- 幾何課題附「拖動頂點看重心」互動示範
+- SVG 圖形可縮放；立體方塊用等軸測圖
+- 進度、錯題本存在瀏覽器（localStorage）
+- 深色字體大小設定、手機／平板版面
 
-## 內容
-
-- [PLAN.md](PLAN.md) — 開發計畫：範圍、架構、出題引擎、里程碑、驗收
-- [curriculum.json](curriculum.json) — 9 個年級、5 大板塊、121 個課題
-- [tools/build-curriculum.mjs](tools/build-curriculum.mjs) — 由精簡清單生成大綱
-
-## 大綱統計
-
-| 年級 | 課題數 |
-|---|---|
-| 小一 ~ 小三 | 44 |
-| 小四 ~ 小六 | 45 |
-| 中一 ~ 中三 | 32 |
-| **合計** | **121** |
-
-其中 96 個課題可隨機生成題目，6 個混合，19 個固定題庫；
-48 個含圖（SVG 44、Three.js 4）。
-
-## 重建大綱
+## 開發
 
 ```bash
-cd tools
-node build-curriculum.mjs        # 覆寫 ../curriculum.json
-node build-curriculum.mjs --check  # 只印統計
+npm install
+npm start          # http://localhost:8080（python3 http.server）
+npm test           # 引擎 + DOM 測試
+npm run validate   # 檢查全部課題內容
 ```
 
-## 技術方向
+不需要建置步驟：`docs/` 就是網站本體，直接部署即可。
 
-- 靜態 SPA：HTML / CSS / JS（ES Modules）
-- 2D 圖形：SVG（可縮放不失真）
-- 3D：Three.js，只用於方塊堆疊、三視圖、圓柱圓錐、立體展開
-- 數學排版：KaTeX（本地打包）
-- 儲存：localStorage + 匯出／匯入 JSON
-- 合格線：75%（得分 ≥ ceil(0.75 × 題數)）
+## 專案結構
+
+```
+docs/
+  index.html
+  assets/js/        引擎（core / template / grade / session / figure / ui）
+  assets/css/
+  content/
+    curriculum.json 121 課題大綱
+    topics/g1..g9.json 課題內容（講解＋題庫）
+test/               單元與介面測試
+tools/              大綱生成、內容檢查
+```
+
+## 內容格式
+
+見 [docs/content-schema.md](docs/content-schema.md)。
+每題由 `{...}` 運算式＋亂數參數生成；不能生成時回退固定題。
+
+## 部署
+
+GitHub Pages，來源：`main` 分支 `/docs`。
+網址：https://hayes314.github.io/math-olympiad-app/
+
+## 文件
+
+- [PLAN.md](PLAN.md) — 開發計畫（範圍、架構、里程碑、風險）
+- [docs/content-schema.md](docs/content-schema.md) — 內容格式
 
 ## 授權
 

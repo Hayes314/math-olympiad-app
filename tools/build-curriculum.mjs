@@ -231,6 +231,6 @@ if (process.argv.includes('--check')) {
   console.log(byGrade.join(' '));
   console.log(out.stats);
 } else {
-  writeFileSync(new URL('../curriculum.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
+  writeFileSync(new URL('../docs/content/curriculum.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
   console.log('wrote curriculum.json:', out.stats);
 }
