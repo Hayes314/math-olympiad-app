@@ -186,7 +186,7 @@
         "answer": "ceil(d/a)-1",
         "solution": [
           "{a}x < {b+d} - {b} = {d}",
-          "x < {frac(d,a)}（即約 {d/a}）",
+          "x < {reduce(d,a)}（即約 {d/a}）",
           "最大整數解是 {ceil(d/a)-1}"
         ]
       },

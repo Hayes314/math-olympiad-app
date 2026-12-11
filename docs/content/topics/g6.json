@@ -48,7 +48,7 @@
         "params": { "a": "int(1,4)" },
         "prompt": "計算 1/({a}×{a+2}) + 1/({a+2}×{a+4}) + 1/({a+4}×{a+6}) = ?",
         "answer": "reduce(3, a*(a+6))",
-        "solution": ["用裂項：1/(n×(n+2)) = 1/2 × (1/n − 1/(n+2))", "原式 = 1/2 × (1/{a} − 1/{a+6})", "= {frac(3,a*(a+6))}"],
+        "solution": ["用裂項：1/(n×(n+2)) = 1/2 × (1/n − 1/(n+2))", "原式 = 1/2 × (1/{a} − 1/{a+6})", "= {reduce(3,a*(a+6))}"],
         "choices": ["reduce(3, a*(a+2))", "reduce(3, a*(a+6)+1)", "reduce(1, a*(a+6))"]
       },
       "fixed": [
@@ -211,7 +211,7 @@
         "constraints": ["m != n"],
         "prompt": "在三角形 ABC 中，D 在 BC 上，P 在 AD 上。已知 BD:DC = {m}:{n}，△ACP 的面積是 {s}，△ABP 的面積是多少？",
         "answer": "reduce(s*m, n)",
-        "solution": ["燕尾模型：△ABP 與 △ACP 的面積比 = BD:DC = {m}:{n}", "△ABP = {s} × {m} ÷ {n}", "= {frac(s*m,n)}"],
+        "solution": ["燕尾模型：△ABP 與 △ACP 的面積比 = BD:DC = {m}:{n}", "△ABP = {s} × {m} ÷ {n}", "= {reduce(s*m,n)}"],
         "choices": ["reduce(s*n, m)", "reduce(s*m, n+1)"]
       },
       "fixed": [
@@ -304,7 +304,7 @@
         "constraints": ["s != 7"],
         "prompt": "擲兩粒均勻的骰子，點數之和是 {s} 的概率是多少？",
         "answer": "reduce(6-abs(s-7), 36)",
-        "solution": ["兩粒骰子共有 6 × 6 = 36 種結果", "和是 {s} 的組合有 {6-abs(s-7)} 種", "概率 = {frac(6-abs(s-7),36)}"],
+        "solution": ["兩粒骰子共有 6 × 6 = 36 種結果", "和是 {s} 的組合有 {6-abs(s-7)} 種", "概率 = {reduce(6-abs(s-7),36)}"],
         "choices": ["reduce(1,6)", "reduce(1,3)"]
       },
       "fixed": [
