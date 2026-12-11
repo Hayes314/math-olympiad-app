@@ -1,0 +1,1833 @@
+{
+  "version": "0.1",
+  "locale": "zh-HK",
+  "generatedAt": "2026-12-11",
+  "stats": {
+    "grades": 9,
+    "topics": 121,
+    "generator": 96,
+    "mixed": 6,
+    "fixed": 19,
+    "withFigure": 48,
+    "with3D": 4
+  },
+  "exams": [
+    "HKIMO",
+    "華夏盃",
+    "港澳盃",
+    "SASMO",
+    "AMC 8"
+  ],
+  "grades": [
+    {
+      "id": "g1",
+      "name": "小一",
+      "level": 1,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g1.logic.balance",
+              "name": "天平代換",
+              "grade": "g1",
+              "strand": "logic",
+              "exam": [
+                "HKIMO"
+              ],
+              "priority": 1,
+              "mode": "mix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g1.logic.pattern",
+              "name": "圖形與數列規律",
+              "grade": "g1",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g1.logic.age-date",
+              "name": "年齡與日期問題",
+              "grade": "g1",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g1.logic.digit-guess",
+              "name": "二位數猜謎",
+              "grade": "g1",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g1.algebra.add-sub-20",
+              "name": "20 以內加減速算",
+              "grade": "g1",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g1.algebra.add-sub-trick",
+              "name": "加減法巧算",
+              "grade": "g1",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g1.algebra.cryptarithm",
+              "name": "簡易算式謎",
+              "grade": "g1",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g1.number.parity",
+              "name": "奇偶數性質",
+              "grade": "g1",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g1.geo.count-figures",
+              "name": "有序數圖形",
+              "grade": "g1",
+              "strand": "geo",
+              "exam": [
+                "華夏盃"
+              ],
+              "priority": 1,
+              "mode": "mix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g1.geo.cube-count",
+              "name": "立體正方體計數",
+              "grade": "g1",
+              "strand": "geo",
+              "exam": [
+                "華夏盃",
+                "港澳盃"
+              ],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "three",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g1.geo.dissection",
+              "name": "圖形分割與拼組",
+              "grade": "g1",
+              "strand": "geo",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g1.comb.queue",
+              "name": "排隊問題",
+              "grade": "g1",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g1.comb.equalize",
+              "name": "移多補少",
+              "grade": "g1",
+              "strand": "comb",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g1.comb.routing",
+              "name": "搭配與路線",
+              "grade": "g1",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "小二",
+      "level": 2,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g2.logic.periodicity",
+              "name": "週期問題",
+              "grade": "g2",
+              "strand": "logic",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g2.logic.balance-chain",
+              "name": "複雜天平與等量代換",
+              "grade": "g2",
+              "strand": "logic",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g2.logic.grid",
+              "name": "邏輯推理（排除法）",
+              "grade": "g2",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g2.logic.reverse",
+              "name": "還原問題（逆推法）",
+              "grade": "g2",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g2.algebra.add-sub-benchmark",
+              "name": "加減法進階巧算",
+              "grade": "g2",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g2.algebra.mul-div-trick",
+              "name": "表內乘除與巧算",
+              "grade": "g2",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g2.algebra.sum-diff-planting",
+              "name": "和差與植樹問題",
+              "grade": "g2",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g2.number.remainder",
+              "name": "帶餘除法",
+              "grade": "g2",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g2.number.multiples",
+              "name": "倍數特徵初步",
+              "grade": "g2",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g2.geo.euler-path",
+              "name": "一筆畫問題",
+              "grade": "g2",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g2.geo.perimeter-basic",
+              "name": "圖形周長初步",
+              "grade": "g2",
+              "strand": "geo",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g2.geo.views-painting",
+              "name": "三視圖與染色",
+              "grade": "g2",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "mix",
+              "figure": "three",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g2.comb.enumerate-digits",
+              "name": "字典序枚舉法",
+              "grade": "g2",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g2.comb.shortest-path",
+              "name": "最短路徑（標數法）",
+              "grade": "g2",
+              "strand": "comb",
+              "exam": [
+                "HKIMO"
+              ],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g2.comb.coin-change",
+              "name": "錢幣兌換組合",
+              "grade": "g2",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "小三",
+      "level": 3,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g3.logic.pigeonhole",
+              "name": "抽屜原理",
+              "grade": "g3",
+              "strand": "logic",
+              "exam": [
+                "HKIMO"
+              ],
+              "priority": 1,
+              "mode": "mix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g3.logic.magic-array",
+              "name": "複雜數陣圖",
+              "grade": "g3",
+              "strand": "logic",
+              "exam": [],
+              "priority": 1,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g3.logic.tournament",
+              "name": "體育比賽邏輯推理",
+              "grade": "g3",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g3.algebra.mul-fast",
+              "name": "乘法速算體系",
+              "grade": "g3",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g3.algebra.sequence",
+              "name": "等差數列",
+              "grade": "g3",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g3.algebra.custom-op",
+              "name": "定義新運算",
+              "grade": "g3",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g3.algebra.word-classic",
+              "name": "四大經典應用題",
+              "grade": "g3",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g3.number.divisibility",
+              "name": "整除特徵（基礎系）",
+              "grade": "g3",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g3.number.primes",
+              "name": "質數與合數初步",
+              "grade": "g3",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g3.geo.perimeter-trick",
+              "name": "巧求周長",
+              "grade": "g3",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g3.geo.area-dissection",
+              "name": "面積分割與添補",
+              "grade": "g3",
+              "strand": "geo",
+              "exam": [
+                "華夏盃"
+              ],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g3.geo.angle-basic",
+              "name": "角度計算初步",
+              "grade": "g3",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g3.comb.principles",
+              "name": "加法與乘法原理",
+              "grade": "g3",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g3.comb.pages",
+              "name": "頁碼問題",
+              "grade": "g3",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g3.comb.ie2",
+              "name": "容斥原理（兩量）",
+              "grade": "g3",
+              "strand": "comb",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "小四",
+      "level": 4,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g4.logic.scheduling",
+              "name": "統籌規劃",
+              "grade": "g4",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g4.logic.truth-lie",
+              "name": "真假話推理",
+              "grade": "g4",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g4.algebra.decimal-trick",
+              "name": "小數巧算",
+              "grade": "g4",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g4.algebra.linear-intro",
+              "name": "簡易方程與方程組",
+              "grade": "g4",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g4.algebra.travel",
+              "name": "行程問題",
+              "grade": "g4",
+              "strand": "algebra",
+              "exam": [
+                "華夏盃",
+                "港澳盃"
+              ],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g4.number.divisibility-adv",
+              "name": "整除特徵（進階系）",
+              "grade": "g4",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g4.number.prime-factor",
+              "name": "分解質因數與約數個數",
+              "grade": "g4",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g4.geo.polygon-angle",
+              "name": "三角形邊角與多邊形內角和",
+              "grade": "g4",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g4.geo.pick",
+              "name": "畢克定理",
+              "grade": "g4",
+              "strand": "geo",
+              "exam": [
+                "HKIMO",
+                "港澳盃"
+              ],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g4.geo.equal-area",
+              "name": "等積變形與一半模型",
+              "grade": "g4",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g4.comb.ie3",
+              "name": "容斥原理（三量）",
+              "grade": "g4",
+              "strand": "comb",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g4.comb.perm-intro",
+              "name": "排列初步（捆綁／插空）",
+              "grade": "g4",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g4.comb.pigeonhole-construct",
+              "name": "抽屜原理（構造）",
+              "grade": "g4",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "小五",
+      "level": 5,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g5.logic.game",
+              "name": "博弈論入門",
+              "grade": "g5",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.logic.water-weighing",
+              "name": "倒水與秤重問題",
+              "grade": "g5",
+              "strand": "logic",
+              "exam": [],
+              "priority": 1,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g5.algebra.telescoping",
+              "name": "分數裂項",
+              "grade": "g5",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.algebra.recurring",
+              "name": "循環小數化分數",
+              "grade": "g5",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.algebra.fraction-compare",
+              "name": "分數比較與估算",
+              "grade": "g5",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.algebra.work",
+              "name": "工程與牛吃草問題",
+              "grade": "g5",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g5.number.divisor-sum",
+              "name": "因數個數與因數和",
+              "grade": "g5",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.number.gcd-lcm",
+              "name": "GCD 與 LCM",
+              "grade": "g5",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.number.crt",
+              "name": "同餘與中國剩餘定理",
+              "grade": "g5",
+              "strand": "number",
+              "exam": [
+                "HKIMO"
+              ],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.number.base",
+              "name": "進位制轉換",
+              "grade": "g5",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g5.geo.bird-head",
+              "name": "鳥頭模型",
+              "grade": "g5",
+              "strand": "geo",
+              "exam": [
+                "港澳盃"
+              ],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g5.geo.kite-butterfly",
+              "name": "風箏與蝴蝶模型",
+              "grade": "g5",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g5.geo.hourglass",
+              "name": "沙漏模型",
+              "grade": "g5",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g5.geo.solid",
+              "name": "立體幾何（長方體／正方體）",
+              "grade": "g5",
+              "strand": "geo",
+              "exam": [
+                "華夏盃"
+              ],
+              "priority": 1,
+              "mode": "mix",
+              "figure": "three",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g5.comb.perm-comb",
+              "name": "排列數與組合數",
+              "grade": "g5",
+              "strand": "comb",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g5.comb.geo-count",
+              "name": "幾何計數",
+              "grade": "g5",
+              "strand": "comb",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "小六",
+      "level": 6,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g6.logic.extremal",
+              "name": "最值與極端構造",
+              "grade": "g6",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g6.logic.cipher",
+              "name": "密碼破譯",
+              "grade": "g6",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g6.algebra.adv-telescoping",
+              "name": "高級裂項與繁分數",
+              "grade": "g6",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g6.algebra.diophantine",
+              "name": "二元一次不定方程",
+              "grade": "g6",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g6.algebra.mixture",
+              "name": "濃度與利潤問題",
+              "grade": "g6",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g6.algebra.adv-travel",
+              "name": "高階行程問題",
+              "grade": "g6",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g6.number.place-value",
+              "name": "位值原理",
+              "grade": "g6",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g6.number.factorial-zero",
+              "name": "階乘與末尾零",
+              "grade": "g6",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g6.number.fermat",
+              "name": "費馬小定理與循環節",
+              "grade": "g6",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g6.geo.swallowtail",
+              "name": "燕尾模型",
+              "grade": "g6",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g6.geo.circle-sector",
+              "name": "圓與扇形",
+              "grade": "g6",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g6.geo.cylinder-cone",
+              "name": "圓柱與圓錐",
+              "grade": "g6",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "mix",
+              "figure": "three",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g6.comb.stars-bars",
+              "name": "隔板法",
+              "grade": "g6",
+              "strand": "comb",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g6.comb.probability",
+              "name": "古典概率初步",
+              "grade": "g6",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "name": "中一",
+      "level": 7,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g7.logic.proof",
+              "name": "反證法與分類討論",
+              "grade": "g7",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g7.algebra.absolute",
+              "name": "有理數與絕對值",
+              "grade": "g7",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g7.algebra.identities",
+              "name": "乘法公式",
+              "grade": "g7",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g7.algebra.linear-param",
+              "name": "含參一元一次方程",
+              "grade": "g7",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g7.algebra.inequality",
+              "name": "一元一次不等式",
+              "grade": "g7",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g7.number.square",
+              "name": "完全平方數性質",
+              "grade": "g7",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g7.number.congruence",
+              "name": "同餘方程",
+              "grade": "g7",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g7.geo.parallel-angle",
+              "name": "平行線模型",
+              "grade": "g7",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g7.geo.congruence",
+              "name": "全等三角形",
+              "grade": "g7",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g7.comb.sets",
+              "name": "集合與容斥",
+              "grade": "g7",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "中二",
+      "level": 8,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g8.logic.invariant",
+              "name": "構造法與不變量",
+              "grade": "g8",
+              "strand": "logic",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g8.algebra.factorization",
+              "name": "高階因式分解",
+              "grade": "g8",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g8.algebra.rational",
+              "name": "分式與分式方程",
+              "grade": "g8",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g8.algebra.radicals",
+              "name": "二次根式",
+              "grade": "g8",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g8.algebra.linear-function",
+              "name": "坐標與一次函數",
+              "grade": "g8",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g8.number.floor",
+              "name": "高斯取整函數",
+              "grade": "g8",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g8.number.dioph-factoring",
+              "name": "因式分解求整數解",
+              "grade": "g8",
+              "strand": "number",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g8.geo.congruence-models",
+              "name": "全等四大模型",
+              "grade": "g8",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g8.geo.quadrilateral",
+              "name": "特殊四邊形與中位線",
+              "grade": "g8",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g8.geo.pythagoras",
+              "name": "畢氏定理與勾股數",
+              "grade": "g8",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g8.comb.binomial",
+              "name": "二項式定理與楊輝三角",
+              "grade": "g8",
+              "strand": "comb",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g8.comb.pigeonhole-geo",
+              "name": "抽屜原理（幾何覆蓋）",
+              "grade": "g8",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "中三",
+      "level": 9,
+      "strands": [
+        {
+          "id": "logic",
+          "name": "邏輯思維",
+          "topics": [
+            {
+              "id": "g9.logic.descent",
+              "name": "極端原理與無窮遞降",
+              "grade": "g9",
+              "strand": "logic",
+              "exam": [],
+              "priority": 3,
+              "mode": "fix",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "算術與代數",
+          "topics": [
+            {
+              "id": "g9.algebra.quadratic",
+              "name": "二次方程與韋達定理",
+              "grade": "g9",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g9.algebra.quadratic-fn",
+              "name": "二次函數",
+              "grade": "g9",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g9.algebra.am-gm",
+              "name": "均值不等式",
+              "grade": "g9",
+              "strand": "algebra",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "name": "數論",
+          "topics": [
+            {
+              "id": "g9.number.pell",
+              "name": "高階不定方程",
+              "grade": "g9",
+              "strand": "number",
+              "exam": [],
+              "priority": 3,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            },
+            {
+              "id": "g9.number.euler-phi",
+              "name": "歐拉函數與歐拉定理",
+              "grade": "g9",
+              "strand": "number",
+              "exam": [],
+              "priority": 2,
+              "mode": "gen",
+              "figure": "none",
+              "interactive": false,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "name": "幾何",
+          "topics": [
+            {
+              "id": "g9.geo.similar",
+              "name": "相似三角形模型",
+              "grade": "g9",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g9.geo.circle-theorems",
+              "name": "圓定理群",
+              "grade": "g9",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g9.geo.cyclic",
+              "name": "四點共圓",
+              "grade": "g9",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g9.geo.trig",
+              "name": "三角函數與解三角形",
+              "grade": "g9",
+              "strand": "geo",
+              "exam": [],
+              "priority": 1,
+              "mode": "gen",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "comb",
+          "name": "組合數學",
+          "topics": [
+            {
+              "id": "g9.comb.coloring",
+              "name": "棋盤染色",
+              "grade": "g9",
+              "strand": "comb",
+              "exam": [],
+              "priority": 2,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            },
+            {
+              "id": "g9.comb.graph",
+              "name": "圖論入門",
+              "grade": "g9",
+              "strand": "comb",
+              "exam": [],
+              "priority": 3,
+              "mode": "fix",
+              "figure": "svg",
+              "interactive": true,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
