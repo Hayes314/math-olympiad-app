@@ -1,6 +1,6 @@
 {
   "name": "math-olympiad-app",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "香港小一至中三奧數練習 App（純前端）",

@@ -7,6 +7,10 @@
 
 已上線：https://hayes314.github.io/math-olympiad-app/
 
+### v1.2 新增
+- 所有圖表支援雙指縮放、雙指旋轉（立體圖）、拖動平移
+- 手勢只在圖表範圍內生效，不影響頁面捲動或其他內容
+
 ### v1.1 新增
 - 121 篇詳盡教材（`docs/content/lessons/`，每篇 3–5 段、平均約 500 字）
 - 15 種互動遊戲，每個課題都有一個（`docs/content/games.json` 對應）

@@ -53,21 +53,46 @@ export function mount(stage, cfg, ctx) {
       ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="10" class="vertex" data-i="${i}"/>`).join('')}
     `;
 
+    const wrap = svg.closest('.game-stage-inner');
+    if (wrap && !wrap.dataset.zoomHooked) {
+      wrap.dataset.zoomHooked = '1';
+      wrap.addEventListener('zoomstart', () => {
+        if (wrap._cancelDrag) wrap._cancelDrag();
+      });
+    }
+    const toSvg = (evt) => {
+      try {
+        if (svg.getScreenCTM && svg.createSVGPoint) {
+          const pt = svg.createSVGPoint();
+          pt.x = evt.clientX;
+          pt.y = evt.clientY;
+          const m = svg.getScreenCTM();
+          if (m) {
+            const p = pt.matrixTransform(m.inverse());
+            return [p.x, p.y];
+          }
+        }
+      } catch {
+        /* fallback */
+      }
+      const r = svg.getBoundingClientRect();
+      return [((evt.clientX - r.left) / (r.width || 1)) * 400, ((evt.clientY - r.top) / (r.height || 1)) * 270];
+    };
+
     svg.querySelectorAll('.vertex').forEach((v) => {
       v.addEventListener('pointerdown', (e) => {
         const i = Number(v.dataset.i);
         const move = (evt) => {
-          const r = svg.getBoundingClientRect();
-          pts[i] = [
-            Math.max(20, Math.min(380, ((evt.clientX - r.left) / r.width) * 400)),
-            Math.max(20, Math.min(250, ((evt.clientY - r.top) / r.height) * 270)),
-          ];
+          const [x, y] = toSvg(evt);
+          pts[i] = [Math.max(20, Math.min(380, x)), Math.max(20, Math.min(250, y))];
           draw();
         };
         const up = () => {
           window.removeEventListener('pointermove', move);
           window.removeEventListener('pointerup', up);
+          if (wrap) wrap._cancelDrag = null;
         };
+        if (wrap) wrap._cancelDrag = up;
         window.addEventListener('pointermove', move);
         window.addEventListener('pointerup', up);
         e.preventDefault();

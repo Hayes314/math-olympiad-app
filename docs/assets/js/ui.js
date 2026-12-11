@@ -4,6 +4,7 @@ import { Quiz } from './session.js';
 import { renderFigure } from './figure.js';
 import { esc, RNG } from './core.js';
 import { mountGame } from './games/index.js';
+import { enableZoomPan } from './zoom.js';
 import * as store from './store.js';
 
 const app = document.getElementById('app');
@@ -167,7 +168,7 @@ function renderTopic(id) {
       <div class="card game-card">
         <div class="game-head">
           <b>互動遊戲</b>
-          <span class="muted small">${gameFirst ? '動手試一試，再往下看講解' : '看完講解，用 45 秒挑戰自己'}</span>
+          <span class="muted small">${gameFirst ? '動手試一試；雙指可縮放圖表' : '看完講解，用 45 秒挑戰自己'}</span>
         </div>
         <div id="game-stage" class="game-stage"></div>
         <div id="game-note" class="game-note" role="status"></div>
@@ -221,6 +222,11 @@ function renderTopic(id) {
         noteEl.className = `game-note ${kind || ''}`;
       },
     });
+    if (stage) {
+      stage.querySelectorAll('.game-stage-inner').forEach((el) => {
+        enableZoomPan(el, { panMode: 'two', rotate: el.dataset.rotate === '1', max: 3 });
+      });
+    }
   }
 }
 
@@ -300,12 +306,13 @@ function renderQuiz() {
 
     <div class="card">
       <div class="question">${q.prompt}</div>
-      ${q.figure ? `<div class="figure">${(renderFigure(q.figure) || '').replace('<svg class="fig-svg"', `<svg class="fig-svg" style="transform:scale(${state.zoom || 1})"`)}
+      ${q.figure ? `<div class="figure">${renderFigure(q.figure) || ''}
         <div class="figure-tools">
           <button data-action="zoom" data-value="1.25" aria-label="放大">＋</button>
           <button data-action="zoom" data-value="0.8" aria-label="縮小">－</button>
           <button data-action="zoom" data-value="1" aria-label="重設">⟲</button>
         </div>
+        <span class="figure-hint">雙指縮放・拖動</span>
       </div>` : ''}
 
       <div class="answer-area">
@@ -315,6 +322,13 @@ function renderQuiz() {
       ${fb ? feedbackHtml(fb, quiz) : `<button class="btn wide" data-action="submit" style="margin-top:14px">提交答案</button>`}
     </div>
   `;
+
+  const figure = app.querySelector('.figure');
+  if (figure) {
+    state.figureCtl = enableZoomPan(figure, { min: 1, max: 3 });
+  } else {
+    state.figureCtl = null;
+  }
 
   const input = document.getElementById('answer-input');
   if (input && !fb) input.focus();
@@ -474,9 +488,11 @@ function onClick(e) {
         location.hash = `#/quiz/${currentTopicId()}`;
         return;
       case 'zoom': {
-        state.zoom = Math.min(2.2, Math.max(0.6, (state.zoom || 1) * Number(value)));
-        const svg = document.querySelector('.fig-svg');
-        if (svg) svg.style.transform = `scale(${state.zoom})`;
+        const ctl = state.figureCtl;
+        if (!ctl) return;
+        if (Number(value) === 1) ctl.reset();
+        else if (Number(value) > 1) ctl.zoomIn();
+        else ctl.zoomOut();
         return;
       }
       case 'key':

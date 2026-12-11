@@ -18,8 +18,8 @@ export function mount(stage, cfg, ctx) {
   let heights = Array.from({ length: cols }, (_, i) => 1 + (i % 2));
 
   stage.innerHTML = `
-    <p class="game-hint">按 ＋／− 改變每一直行的層數，數一數一共有多少個小正方體。</p>
-    <div class="game-stage-inner"><svg id="cb-svg" viewBox="0 0 400 240" class="game-svg" role="img" aria-label="方塊堆疊"></svg></div>
+    <p class="game-hint">按 ＋／− 改變層數；雙指可縮放、旋轉這個立體圖。</p>
+    <div class="game-stage-inner" data-rotate="1"><svg id="cb-svg" viewBox="0 0 400 240" class="game-svg" role="img" aria-label="方塊堆疊"></svg></div>
     <div class="game-controls" id="cb-controls"></div>
     <div class="game-feedback" id="cb-fb" role="status"></div>
   `;

@@ -647,3 +647,28 @@ p { margin: 0 0 10px; }
   .game-prompt { font-size: .98rem; }
   .histogram { height: 96px; }
 }
+
+/* ---------- 圖表手勢 ---------- */
+
+.zoomable {
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.zoomable svg {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.figure.zoomable { cursor: grab; }
+.figure-hint {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-size: .7rem;
+  color: var(--ink-3);
+  background: rgba(255, 255, 255, .85);
+  border-radius: 6px;
+  padding: 2px 7px;
+  pointer-events: none;
+}
