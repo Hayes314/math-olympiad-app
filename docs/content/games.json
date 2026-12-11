@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "games": {
+    "g1.logic.balance": {
+      "kind": "balance",
+      "cfg": {
+        "ratio": 3,
+        "item": "蘋果",
+        "unit": "橙"
+      }
+    },
+    "g1.logic.pattern": {
+      "kind": "pattern",
+      "cfg": {}
+    },
+    "g1.logic.age-date": {
+      "kind": "pattern",
+      "cfg": {
+        "mode": "period"
+      }
+    },
+    "g1.logic.digit-guess": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.algebra.add-sub-20": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.algebra.add-sub-trick": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.algebra.cryptarithm": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.number.parity": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.geo.count-figures": {
+      "kind": "count",
+      "cfg": {
+        "mode": "angles"
+      }
+    },
+    "g1.geo.cube-count": {
+      "kind": "cubes",
+      "cfg": {
+        "cols": 3
+      }
+    },
+    "g1.geo.dissection": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.comb.queue": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.comb.equalize": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g1.comb.routing": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.logic.periodicity": {
+      "kind": "pattern",
+      "cfg": {
+        "mode": "period"
+      }
+    },
+    "g2.logic.balance-chain": {
+      "kind": "balance",
+      "cfg": {
+        "ratio": 4,
+        "item": "豬",
+        "unit": "兔"
+      }
+    },
+    "g2.logic.grid": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.logic.reverse": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.algebra.add-sub-benchmark": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.algebra.mul-div-trick": {
+      "kind": "quickfire",
+      "cfg": {}
+    },
+    "g2.algebra.sum-diff-planting": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.number.remainder": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.number.multiples": {
+      "kind": "sieve",
+      "cfg": {
+        "n": 40
+      }
+    },
+    "g2.geo.euler-path": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.geo.perimeter-basic": {
+      "kind": "area",
+      "cfg": {
+        "shape": "rect"
+      }
+    },
+    "g2.geo.views-painting": {
+      "kind": "cubes",
+      "cfg": {
+        "cols": 3
+      }
+    },
+    "g2.comb.enumerate-digits": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g2.comb.shortest-path": {
+      "kind": "grid",
+      "cfg": {
+        "m": 2,
+        "n": 2
+      }
+    },
+    "g2.comb.coin-change": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.logic.pigeonhole": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.logic.magic-array": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.logic.tournament": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.algebra.mul-fast": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.algebra.sequence": {
+      "kind": "pattern",
+      "cfg": {}
+    },
+    "g3.algebra.custom-op": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.algebra.word-classic": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.number.divisibility": {
+      "kind": "sieve",
+      "cfg": {
+        "n": 40
+      }
+    },
+    "g3.number.primes": {
+      "kind": "sieve",
+      "cfg": {
+        "n": 50
+      }
+    },
+    "g3.geo.perimeter-trick": {
+      "kind": "area",
+      "cfg": {
+        "shape": "rect"
+      }
+    },
+    "g3.geo.area-dissection": {
+      "kind": "area",
+      "cfg": {
+        "shape": "rect"
+      }
+    },
+    "g3.geo.angle-basic": {
+      "kind": "triangle",
+      "cfg": {
+        "mode": "angles"
+      }
+    },
+    "g3.comb.principles": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.comb.pages": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g3.comb.ie2": {
+      "kind": "venn",
+      "cfg": {
+        "total": 40
+      }
+    },
+    "g4.logic.scheduling": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g4.logic.truth-lie": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g4.algebra.decimal-trick": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g4.algebra.linear-intro": {
+      "kind": "graph",
+      "cfg": {
+        "type": "linear"
+      }
+    },
+    "g4.algebra.travel": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g4.number.divisibility-adv": {
+      "kind": "sieve",
+      "cfg": {
+        "n": 60
+      }
+    },
+    "g4.number.prime-factor": {
+      "kind": "sieve",
+      "cfg": {
+        "n": 60
+      }
+    },
+    "g4.geo.polygon-angle": {
+      "kind": "triangle",
+      "cfg": {
+        "mode": "angles"
+      }
+    },
+    "g4.geo.pick": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g4.geo.equal-area": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g4.comb.ie3": {
+      "kind": "venn",
+      "cfg": {
+        "total": 40
+      }
+    },
+    "g4.comb.perm-intro": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g4.comb.pigeonhole-construct": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.logic.game": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.logic.water-weighing": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.algebra.telescoping": {
+      "kind": "fraction",
+      "cfg": {}
+    },
+    "g5.algebra.recurring": {
+      "kind": "fraction",
+      "cfg": {}
+    },
+    "g5.algebra.fraction-compare": {
+      "kind": "fraction",
+      "cfg": {}
+    },
+    "g5.algebra.work": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.number.divisor-sum": {
+      "kind": "sieve",
+      "cfg": {
+        "n": 50
+      }
+    },
+    "g5.number.gcd-lcm": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.number.crt": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.number.base": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.geo.bird-head": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g5.geo.kite-butterfly": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g5.geo.hourglass": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g5.geo.solid": {
+      "kind": "cubes",
+      "cfg": {
+        "cols": 3
+      }
+    },
+    "g5.comb.perm-comb": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g5.comb.geo-count": {
+      "kind": "count",
+      "cfg": {}
+    },
+    "g6.logic.extremal": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.logic.cipher": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.algebra.adv-telescoping": {
+      "kind": "fraction",
+      "cfg": {}
+    },
+    "g6.algebra.diophantine": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.algebra.mixture": {
+      "kind": "fraction",
+      "cfg": {}
+    },
+    "g6.algebra.adv-travel": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.number.place-value": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.number.factorial-zero": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.number.fermat": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.geo.swallowtail": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g6.geo.circle-sector": {
+      "kind": "circle",
+      "cfg": {}
+    },
+    "g6.geo.cylinder-cone": {
+      "kind": "cubes",
+      "cfg": {
+        "cols": 3
+      }
+    },
+    "g6.comb.stars-bars": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g6.comb.probability": {
+      "kind": "dice",
+      "cfg": {}
+    },
+    "g7.logic.proof": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g7.algebra.absolute": {
+      "kind": "numberline",
+      "cfg": {
+        "mode": "absolute"
+      }
+    },
+    "g7.algebra.identities": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g7.algebra.linear-param": {
+      "kind": "graph",
+      "cfg": {
+        "type": "linear"
+      }
+    },
+    "g7.algebra.inequality": {
+      "kind": "numberline",
+      "cfg": {
+        "mode": "inequality"
+      }
+    },
+    "g7.number.square": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g7.number.congruence": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g7.geo.parallel-angle": {
+      "kind": "triangle",
+      "cfg": {
+        "mode": "angles"
+      }
+    },
+    "g7.geo.congruence": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g7.comb.sets": {
+      "kind": "venn",
+      "cfg": {
+        "total": 40
+      }
+    },
+    "g8.logic.invariant": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.algebra.factorization": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.algebra.rational": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.algebra.radicals": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.algebra.linear-function": {
+      "kind": "graph",
+      "cfg": {
+        "type": "linear"
+      }
+    },
+    "g8.number.floor": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.number.dioph-factoring": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.geo.congruence-models": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g8.geo.quadrilateral": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.geo.pythagoras": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g8.comb.binomial": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g8.comb.pigeonhole-geo": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g9.logic.descent": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g9.algebra.quadratic": {
+      "kind": "graph",
+      "cfg": {
+        "type": "quadratic"
+      }
+    },
+    "g9.algebra.quadratic-fn": {
+      "kind": "graph",
+      "cfg": {
+        "type": "quadratic"
+      }
+    },
+    "g9.algebra.am-gm": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g9.number.pell": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g9.number.euler-phi": {
+      "kind": "sieve",
+      "cfg": {
+        "n": 50
+      }
+    },
+    "g9.geo.similar": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g9.geo.circle-theorems": {
+      "kind": "circle",
+      "cfg": {}
+    },
+    "g9.geo.cyclic": {
+      "kind": "circle",
+      "cfg": {}
+    },
+    "g9.geo.trig": {
+      "kind": "triangle",
+      "cfg": {}
+    },
+    "g9.comb.coloring": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    },
+    "g9.comb.graph": {
+      "kind": "quickfire",
+      "cfg": {
+        "count": 5,
+        "seconds": 45
+      }
+    }
+  }
+}

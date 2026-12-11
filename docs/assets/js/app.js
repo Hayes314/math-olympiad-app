@@ -1,7 +1,7 @@
 import { loadContent } from './data.js';
 import { init } from './ui.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const app = document.getElementById('app');
 
 async function boot() {

@@ -12,6 +12,18 @@ for (const g of files) {
   }
 }
 
+const lessons = new Map();
+try {
+  for (const f of ['g1', 'g2', 'g3']) {
+    for (const l of JSON.parse(readFileSync(new URL(`../docs/content/lessons/${f}.json`, import.meta.url), 'utf8'))) {
+      lessons.set(l.id, l);
+    }
+  }
+} catch { /* 教材未就緒 */ }
+
+const gamesData = JSON.parse(readFileSync(new URL('../docs/content/games.json', import.meta.url), 'utf8'));
+const games = new Map(Object.entries(gamesData.games));
+
 const index = new Map();
 for (const grade of curriculum.grades) {
   for (const strand of grade.strands) {
@@ -42,7 +54,7 @@ const ui = await import('../docs/assets/js/ui.js');
 const app = document.getElementById('app');
 
 test('首頁：顯示課題卡與篩選', () => {
-  ui.init({ curriculum, topics, index, missing: [] });
+  ui.init({ curriculum, topics, lessons, games, index, missing: [] });
   assert.ok(app.querySelectorAll('.topic-card').length === index.size, '卡片數量應等於課題數');
   assert.ok(app.textContent.includes('已合格'));
   assert.ok(app.querySelectorAll('.chip').length > 10);
@@ -92,12 +104,21 @@ test('課題頁與練習流程：答對 100%', () => {
   assert.ok(app.textContent.includes('合格'));
 });
 
-test('幾何課題有互動示範', () => {
+test('課題頁顯示詳細教材', () => {
+  location.hash = '#/topic/g1.logic.balance';
+  ui.__route();
+  assert.ok(app.querySelector('.lesson'), '應有詳細講解');
+  assert.ok(app.querySelectorAll('.lesson-sec').length >= 3, '應有 3 段以上');
+  assert.ok(app.querySelector('.example'), '應有例題');
+  assert.ok(app.querySelectorAll('.kp').length >= 2, '應有重點');
+});
+
+test('課題頁有互動遊戲', () => {
   location.hash = '#/topic/g1.geo.count-figures';
   ui.__route();
-  assert.ok(app.querySelector('#demo-svg'), '應有互動圖');
-  assert.ok(app.querySelectorAll('.demo-vertex').length === 3, '應有三個可拖頂點');
-  assert.ok(app.querySelector('#demo-info').textContent.includes('重心'));
+  assert.ok(app.querySelector('.game-card'), '應有遊戲卡');
+  assert.ok(app.querySelector('#game-stage svg'), '遊戲應渲染圖形');
+  assert.ok(app.querySelector('.lesson') || app.querySelector('.intro'), '應有講解');
 });
 
 test('設定頁可切換字體大小與清除進度', () => {

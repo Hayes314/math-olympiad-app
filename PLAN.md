@@ -3,9 +3,16 @@
 > 依據筆記與 121 個課題大綱整理。純前端靜態網站。
 > 附件：[curriculum.json](docs/content/curriculum.json)（121 課題，機器可讀）
 
-## 現況（v1.0.0）
+## 現況（v1.1.0）
 
 已上線：https://hayes314.github.io/math-olympiad-app/
+
+### v1.1 新增
+- 121 篇詳盡教材（`docs/content/lessons/`，每篇 3–5 段、平均約 500 字）
+- 15 種互動遊戲，每個課題都有一個（`docs/content/games.json` 對應）
+- 課題頁：互動遊戲 → 詳細講解 → 練習
+
+### v1.0 功能
 
 - 121 課題全部有講解與題目；96 個課題可隨機生成
 - 純前端（HTML/CSS/JS + SVG），無建置步驟

@@ -2,7 +2,8 @@
 
 import { Quiz } from './session.js';
 import { renderFigure } from './figure.js';
-import { esc } from './core.js';
+import { esc, RNG } from './core.js';
+import { mountGame } from './games/index.js';
 import * as store from './store.js';
 
 const app = document.getElementById('app');
@@ -110,7 +111,7 @@ function renderHome() {
   app.innerHTML = `
     <section class="hero">
       <h1>由小一到中三，一課一課練上去</h1>
-      <p>課題講解、隨機出題、即時批改。每課 75% 合格，合格才解鎖下一課。</p>
+      <p>每個課題都有互動遊戲、詳細講解、隨機出題與即時批改。每課 75% 合格，合格才解鎖下一課。</p>
       <div class="hero-stats">
         <span>已合格 <b>${passed}</b> / ${all.length}</span>
         <span>累計練習 <b>${attempts}</b> 次</span>
@@ -155,10 +156,22 @@ function cardHtml(t) {
 function renderTopic(id) {
   const meta = state.content.index.get(id);
   const topic = state.content.topics.get(id);
+  const lesson = state.content.lessons?.get(id) || null;
+  const game = state.content.games?.get(id) || null;
   const rec = store.get().topics[id];
   const best = rec ? Math.round(rec.best * 100) : null;
   const count = store.get().settings.count || 8;
   const hasPractice = Boolean(topic && (topic.practice?.generator || topic.practice?.fixed?.length));
+  const gameFirst = game && game.kind !== 'quickfire';
+  const gameCard = game ? `
+      <div class="card game-card">
+        <div class="game-head">
+          <b>互動遊戲</b>
+          <span class="muted small">${gameFirst ? '動手試一試，再往下看講解' : '看完講解，用 45 秒挑戰自己'}</span>
+        </div>
+        <div id="game-stage" class="game-stage"></div>
+        <div id="game-note" class="game-note" role="status"></div>
+      </div>` : '';
 
   app.innerHTML = `
     <div class="breadcrumb"><a href="#/">課題</a> / ${esc(meta.gradeName)} / ${esc(meta.strandName)}</div>
@@ -169,18 +182,19 @@ function renderTopic(id) {
           <span class="tag">${esc(meta.gradeName)}</span>
           <span class="tag">${esc(meta.strandName)}</span>
           ${(meta.exam || []).map((e) => `<span class="tag">${esc(e)}</span>`).join('')}
+          ${lesson?.exam ? `<span class="tag">${esc(lesson.exam)}</span>` : ''}
           ${best !== null ? `<span class="tag">最佳 ${best}%</span>` : ''}
         </div>
       </div>
     </div>
 
-    ${topic ? `
-      <div class="card intro" style="margin-top:16px">
-        ${(topic.intro || []).map((p) => `<p>${p}</p>`).join('')}
-        ${topic.tip ? `<div class="tip"><b>提示：</b>${topic.tip}</div>` : ''}
-      </div>
-      ${meta.strand === 'geo' ? demoHtml() : ''}
-    ` : `<div class="notice" style="margin-top:16px">這個課題的內容仍在整理中，可以先看其他課題。</div>`}
+    ${lesson ? `<p class="lesson-lead">${lesson.summary || ''}</p>` : ''}
+
+    ${gameFirst ? gameCard : ''}
+
+    ${lesson ? lessonHtml(lesson) : topic ? introHtml(topic) : `<div class="notice">這個課題的內容仍在整理中。</div>`}
+
+    ${game && !gameFirst ? gameCard : ''}
 
     ${hasPractice ? `
       <div class="start-bar">
@@ -195,98 +209,51 @@ function renderTopic(id) {
     ` : ''}
   `;
 
-  if (meta.strand === 'geo') setupDemo();
+  if (game) {
+    const stage = document.getElementById('game-stage');
+    const noteEl = document.getElementById('game-note');
+    mountGame(game.kind, stage, game.cfg || {}, {
+      rng: new RNG(7919 + id.length * 31),
+      topic: topic || { id, practice: {} },
+      note: (text, kind) => {
+        if (!noteEl) return;
+        noteEl.textContent = text || '';
+        noteEl.className = `game-note ${kind || ''}`;
+      },
+    });
+  }
 }
 
-/* ---------- 互動示範（重心） ---------- */
-
-function demoHtml() {
+function introHtml(topic) {
   return `
-    <div class="card demo-card" style="margin-top:16px">
-      <div class="demo-head">
-        <b>互動示範</b>
-        <span class="muted small">拖動三個頂點，看重心怎樣移動</span>
-      </div>
-      <svg id="demo-svg" viewBox="0 0 380 260" class="demo-svg" role="img" aria-label="可拖動的三角形">
-        <polygon id="demo-poly" class="demo-poly"/>
-        <g id="demo-medians" class="demo-medians"></g>
-        <g id="demo-vertices"></g>
-        <circle id="demo-centroid" r="5" class="demo-centroid"/>
-      </svg>
-      <div id="demo-info" class="demo-info"></div>
+    <div class="card intro">
+      ${(topic.intro || []).map((p) => `<p>${p}</p>`).join('')}
+      ${topic.tip ? `<div class="tip"><b>提示：</b>${topic.tip}</div>` : ''}
     </div>`;
 }
 
-function setupDemo() {
-  const svg = document.getElementById('demo-svg');
-  if (!svg) return;
-  const pts = [[80, 200], [300, 200], [180, 70]];
-  const gv = document.getElementById('demo-vertices');
-  const poly = document.getElementById('demo-poly');
-  const med = document.getElementById('demo-medians');
-  const cen = document.getElementById('demo-centroid');
-  const info = document.getElementById('demo-info');
-  const NS = 'http://www.w3.org/2000/svg';
-
-  for (let i = 0; i < 3; i++) {
-    const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('r', '10');
-    c.setAttribute('class', 'demo-vertex');
-    c.dataset.i = String(i);
-    gv.appendChild(c);
-  }
-
-  const draw = () => {
-    poly.setAttribute('points', pts.map((p) => p.join(',')).join(' '));
-    [...gv.children].forEach((c, i) => {
-      c.setAttribute('cx', pts[i][0]);
-      c.setAttribute('cy', pts[i][1]);
-    });
-    const cx = (pts[0][0] + pts[1][0] + pts[2][0]) / 3;
-    const cy = (pts[0][1] + pts[1][1] + pts[2][1]) / 3;
-    cen.setAttribute('cx', cx);
-    cen.setAttribute('cy', cy);
-    med.innerHTML = '';
-    for (let i = 0; i < 3; i++) {
-      const a = pts[i];
-      const b = pts[(i + 1) % 3];
-      const c2 = pts[(i + 2) % 3];
-      const m = [(b[0] + c2[0]) / 2, (b[1] + c2[1]) / 2];
-      const line = document.createElementNS(NS, 'line');
-      line.setAttribute('x1', a[0]);
-      line.setAttribute('y1', a[1]);
-      line.setAttribute('x2', m[0]);
-      line.setAttribute('y2', m[1]);
-      med.appendChild(line);
-    }
-    const dist = (p, q) => Math.round(Math.hypot(p[0] - q[0], p[1] - q[1]) / 10);
-    info.innerHTML = `邊長比：${dist(pts[0], pts[1])} : ${dist(pts[1], pts[2])} : ${dist(pts[2], pts[0])}（格）　重心坐標：(${Math.round(cx)}, ${Math.round(cy)})`;
-  };
-
-  let dragging = -1;
-
-  const toLocal = (evt) => {
-    const r = svg.getBoundingClientRect();
-    return [((evt.clientX - r.left) / r.width) * 380, ((evt.clientY - r.top) / r.height) * 260];
-  };
-
-  svg.addEventListener('pointerdown', (evt) => {
-    const t = evt.target.closest('.demo-vertex');
-    if (!t) return;
-    dragging = Number(t.dataset.i);
-    svg.setPointerCapture(evt.pointerId);
-    evt.preventDefault();
-  });
-  svg.addEventListener('pointermove', (evt) => {
-    if (dragging < 0) return;
-    const [x, y] = toLocal(evt);
-    pts[dragging] = [Math.max(18, Math.min(362, x)), Math.max(18, Math.min(242, y))];
-    draw();
-  });
-  const end = () => { dragging = -1; };
-  svg.addEventListener('pointerup', end);
-  svg.addEventListener('pointercancel', end);
-  draw();
+function lessonHtml(lesson) {
+  return `
+    <article class="lesson">
+      <h2 class="lesson-title">詳細講解</h2>
+      ${(lesson.sections || []).map((sec, i) => `
+        <details class="lesson-sec" ${i === 0 ? 'open' : ''}>
+          <summary>${esc(sec.title || '')}</summary>
+          <div class="lesson-body">
+            ${(sec.body || []).map((p) => `<p>${p}</p>`).join('')}
+            ${sec.example ? `
+              <div class="example">
+                <div class="example-q">例：${sec.example.q}</div>
+                <ol>${(sec.example.steps || []).map((st) => `<li>${st}</li>`).join('')}</ol>
+              </div>` : ''}
+          </div>
+        </details>`).join('')}
+      ${(lesson.keyPoints || []).length ? `
+        <div class="keypoints">
+          <span class="kp-label">記住</span>
+          ${lesson.keyPoints.map((k) => `<span class="kp">${k}</span>`).join('')}
+        </div>` : ''}
+    </article>`;
 }
 
 /* ---------- 練習 ---------- */
