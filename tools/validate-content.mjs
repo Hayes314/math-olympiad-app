@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { RNG } from '../docs/assets/js/core.js';
-import { fromGenerator } from '../docs/assets/js/template.js';
+import { fromGenerator, generatorsOf } from '../docs/assets/js/template.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const curriculum = JSON.parse(readFileSync(join(root, 'docs/content/curriculum.json'), 'utf8'));
@@ -39,25 +39,28 @@ for (const grade of curriculum.grades) {
     const p = t.practice || {};
     const fixed = p.fixed || [];
     if (!p.generator && fixed.length < 5) errors.push(`${t.id}: 固定題少於 5`);
+    const templates = generatorsOf(p).length;
+    if (templates < 2 && fixed.length < 8) errors.push(`${t.id}: 只有 ${templates} 個模板、${fixed.length} 題固定題（不足 2 模板或 8 固定題）`);
     for (const q of fixed) {
       if (!q.prompt || q.answer === undefined || !q.solution?.length) errors.push(`${t.id}: 固定題欄位不齊`);
     }
-    if (p.generator) {
-      const rng = new RNG(1234);
+    const gens = generatorsOf(p);
+    gens.forEach((gen, gi) => {
+      const rng = new RNG(1234 + gi);
       let ok = 0;
       for (let i = 0; i < 30; i++) {
-        const q = fromGenerator(p.generator, rng);
+        const q = fromGenerator(gen, rng);
         if (q) ok++;
       }
-      if (ok < 30) errors.push(`${t.id}: 生成器 30 次只成功 ${ok} 次`);
-      const bad = fromGenerator(p.generator, new RNG(99));
+      if (ok < 30) errors.push(`${t.id}: 模板 ${gi + 1} 只成功 ${ok} 次`);
+      const bad = fromGenerator(gen, new RNG(99 + gi));
       if (bad) {
         if (!Number.isFinite(Number(bad.answer)) && typeof bad.answer !== 'string') {
-          errors.push(`${t.id}: 答案型別異常`);
+          errors.push(`${t.id}: 模板 ${gi + 1} 答案型別異常`);
         }
-        if (!bad.prompt || bad.prompt.includes('{')) errors.push(`${t.id}: 題目文字異常`);
+        if (!bad.prompt || bad.prompt.includes('{')) errors.push(`${t.id}: 模板 ${gi + 1} 題目文字異常`);
       }
-    }
+    });
   }
 
   stats.push({ grade: grade.name, topics: list.length, expected: expected.length });

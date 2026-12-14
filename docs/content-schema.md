@@ -81,3 +81,22 @@
 - 用香港術語：畢氏定理、全等、相似、整除、餘數、質數。
 - 每題只能有一個正確答案，選擇題干擾項必須是常見錯誤。
 - 語言簡潔，避免長篇大論；小一用小一聽得懂的說法。
+
+## 題型變化（variants）
+
+同一課題可以有多個出題模板，避免每次都是同一條題：
+
+```json
+"practice": {
+  "generator": { "…原本的模板…" },
+  "variants": [
+    { "params": {...}, "prompt": "另一種問法…", "answer": "…", "solution": [...] }
+  ],
+  "fixed": [...]
+}
+```
+
+- 引擎會把 `generator` 和 `variants` 一起隨機抽。
+- 每個 variant 的結構要**真的不同**（例如：由「求總和」改成「求缺失的加數」、由文字題改成圖形題），不要只換數字。
+- 每個課題至少要有 **2 個模板**，或 **8 題以上固定題**。
+- variant 的格式與 generator 完全相同（params / constraints / prompt / answer / solution / choices / figure）。

@@ -1,6 +1,7 @@
 // 質數篩：逐個篩走合數，剩下就是質數
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const n = Math.max(20, Math.min(60, Number(cfg.n) || 40));
@@ -24,6 +25,17 @@ export function mount(stage, cfg, ctx) {
 
   const grid = stage.querySelector('#sv-grid');
   const fb = stage.querySelector('#sv-fb');
+  let roundDone = false;
+  const hud = createHud(stage, {
+    total: 3,
+    onRestart() {
+      marked.clear();
+      revealed = false;
+      roundDone = false;
+      draw();
+    },
+  });
+  hud.task('篩走所有合數，留下質數');
 
   const draw = () => {
     grid.innerHTML = Array.from({ length: n }, (_, i) => {
@@ -35,7 +47,21 @@ export function mount(stage, cfg, ctx) {
       b.addEventListener('click', () => toggle(Number(b.dataset.v)));
     });
     const composites = Array.from({ length: n }, (_, i) => i + 1).filter((v) => v > 1 && !isPrime(v));
-    if (composites.every((v) => marked.has(v))) revealed = true;
+    if (composites.every((v) => marked.has(v))) {
+      revealed = true;
+      if (!roundDone) {
+        roundDone = true;
+        hud.hit();
+        if (hud.done < 3) {
+          window.setTimeout(() => {
+            marked.clear();
+            revealed = false;
+            roundDone = false;
+            draw();
+          }, 1000);
+        }
+      }
+    }
     const left = Array.from({ length: n }, (_, i) => i + 1).filter((v) => isPrime(v) && !marked.has(v));
     fb.className = 'game-feedback';
     fb.innerHTML = `已篩走 ${marked.size} 個合數，還在的質數有 ${left.length} 個。`;

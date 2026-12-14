@@ -1,6 +1,7 @@
 // 骰子概率：擲兩粒骰，看點數和的分佈
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const counts = new Array(13).fill(0);
@@ -27,6 +28,15 @@ export function mount(stage, cfg, ctx) {
   const sumEl = stage.querySelector('#dc-sum');
   const hist = stage.querySelector('#dc-hist');
   const fb = stage.querySelector('#dc-fb');
+  const hud = createHud(stage, {
+    total: 3,
+    onRestart() {
+      counts.fill(0);
+      rolls = 0;
+      draw();
+    },
+  });
+  hud.task('擲出點數和 7（單次）');
 
   const theoretical = (s) => 6 - Math.abs(s - 7);
 
@@ -53,6 +63,7 @@ export function mount(stage, cfg, ctx) {
         d1.textContent = String(a);
         d2.textContent = String(b);
         sumEl.textContent = `和 = ${a + b}（理論有 ${6 - Math.abs(a + b - 7)} 種組合）`;
+        if (a + b === 7) hud.hit();
       }
     }
     draw();

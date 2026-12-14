@@ -1,6 +1,7 @@
 // 圓與扇形：拉動半徑與圓心角
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   let r = 5;
@@ -18,6 +19,23 @@ export function mount(stage, cfg, ctx) {
 
   const svg = stage.querySelector('#ci-svg');
   const fb = stage.querySelector('#ci-fb');
+  let target = 60;
+  let roundDone = false;
+  const hud = createHud(stage, {
+    total: 3,
+    onRestart() {
+      newTarget();
+    },
+  });
+  const newTarget = () => {
+    const current = (Math.PI * r * r * deg) / 360;
+    let guard = 0;
+    do {
+      target = 40 + ctx.rng.int(0, 16) * 10;
+    } while (Math.abs(current - target) <= 2 && guard++ < 30);
+    roundDone = false;
+    hud.task(`令扇形面積大約 ${target}（±2）`);
+  };
 
   const draw = () => {
     const cx = 130;
@@ -37,6 +55,11 @@ export function mount(stage, cfg, ctx) {
     `;
     const area = (Math.PI * r * r * deg) / 360;
     const arc = (2 * Math.PI * r * deg) / 360;
+    if (Math.abs(area - target) <= 2 && !roundDone) {
+      roundDone = true;
+      hud.hit();
+      if (hud.done < 3) window.setTimeout(newTarget, 600);
+    }
     fb.className = 'game-feedback';
     fb.innerHTML = `
       圓面積 = π × ${r}² = ${(Math.PI * r * r).toFixed(2)}<br>
@@ -55,6 +78,7 @@ export function mount(stage, cfg, ctx) {
     draw();
   });
 
+  newTarget();
   draw();
   note(ctx, '扇形就是圓的一個分數：圓心角 ÷ 360。', '');
 }

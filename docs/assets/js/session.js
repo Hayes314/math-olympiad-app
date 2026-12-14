@@ -16,9 +16,11 @@ export class Quiz {
     this.answers = [];
     this.index = 0;
 
+    const seen = new Set();
     for (let i = 0; i < count; i++) {
-      const q = buildQuestion(topic, this.rng);
+      const q = buildQuestion(topic, this.rng, seen);
       if (!q) break;
+      seen.add(q.key || `${q.prompt}|${q.answer}`);
       const canMcq = (q.choices || []).length > 0;
       const mode = canMcq && this.rng.next() < mcqRatio ? 'mcq' : 'input';
       const options = mode === 'mcq' ? makeChoices(q.answer, q.choices, this.rng) : null;

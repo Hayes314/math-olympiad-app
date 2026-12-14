@@ -1,6 +1,7 @@
 // 格點路徑：只可向右或向上，走到終點
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const m = Math.max(2, Math.min(5, Number(cfg.m) || 3));
@@ -24,6 +25,15 @@ export function mount(stage, cfg, ctx) {
 
   const svg = stage.querySelector('#gd-svg');
   const fb = stage.querySelector('#gd-fb');
+  const hud = createHud(stage, {
+    total: 3,
+    onRestart() {
+      path = [[0, 0]];
+      done = false;
+      draw();
+    },
+  });
+  hud.task('由左下角走到右上角');
   const pos = (c, r) => [ox + c * gap, oy - r * gap];
 
   const routes = () => {
@@ -78,6 +88,14 @@ export function mount(stage, cfg, ctx) {
       const steps = path.length - 1;
       fb.className = 'game-feedback ok';
       fb.innerHTML = `到達終點！你走了 <b>${steps}</b> 步${steps === m + n ? '，這是最短路線。' : '。'}<br>最短路線一共有 <b>${routes()}</b> 條（C(${m + n}, ${m})）。`;
+      hud.hit();
+      if (hud.done < 3) {
+        window.setTimeout(() => {
+          path = [[0, 0]];
+          done = false;
+          draw();
+        }, 900);
+      }
     } else {
       fb.textContent = `已走 ${path.length - 1} 步。`;
       fb.className = 'game-feedback';

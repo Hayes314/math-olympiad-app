@@ -59,14 +59,35 @@ export function fromFixed(item) {
   };
 }
 
-/** 建一題：先試 generator，失敗用固定題 */
-export function buildQuestion(topic, rng) {
+/** 取得課題的所有出題模板（generator / generators / variants 皆可） */
+export function generatorsOf(practice = {}) {
+  if (Array.isArray(practice.generators) && practice.generators.length) return practice.generators;
+  const list = [];
+  if (practice.generator) list.push(practice.generator);
+  if (Array.isArray(practice.variants)) list.push(...practice.variants);
+  return list;
+}
+
+/**
+ * 建一題：先試所有模板，失敗用固定題。
+ * exclude 是本次練習已出現過的題目 key，用來避免重複。
+ */
+export function buildQuestion(topic, rng, exclude = null) {
   const p = topic.practice || {};
-  if (p.generator) {
-    const q = fromGenerator(p.generator, rng);
-    if (q) return q;
-  }
+  const gens = generatorsOf(p);
   const pool = p.fixed || [];
-  if (!pool.length) return null;
-  return fromFixed(pool[rng.int(0, pool.length - 1)]);
+  let last = null;
+
+  for (let attempt = 0; attempt < 12; attempt++) {
+    let q = null;
+    const useFixed = pool.length > 0 && (!gens.length || rng.next() < 0.25);
+    if (useFixed) q = fromFixed(rng.pick(pool));
+    else if (gens.length) q = fromGenerator(rng.pick(gens), rng);
+    if (!q && pool.length) q = fromFixed(rng.pick(pool));
+    if (!q) continue;
+    q.key = `${q.prompt}|${q.answer}`;
+    if (!exclude || !exclude.has(q.key)) return q;
+    last = q;
+  }
+  return last;
 }

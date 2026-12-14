@@ -1,6 +1,7 @@
 // 函數圖形：拉動係數，看直線／拋物線怎樣變
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 const W = 400;
 const H = 280;
@@ -27,6 +28,23 @@ export function mount(stage, cfg, ctx) {
   const svg = stage.querySelector('#fn-svg');
   const controls = stage.querySelector('#fn-controls');
   const fb = stage.querySelector('#fn-fb');
+  let target = 2;
+  let roundDone = false;
+  const hud = createHud(stage, {
+    total: 4,
+    onRestart() {
+      newTarget();
+    },
+  });
+  const newTarget = () => {
+    const current = quad ? (b === 0 ? 0 : -b / (2 * a)) : a;
+    let guard = 0;
+    do {
+      target = ctx.rng.int(-3, 3) || 2;
+    } while (Math.abs(current - target) < 0.2 && guard++ < 30);
+    roundDone = false;
+    hud.task(quad ? `令拋物線頂點的 x 坐標等於 ${target}` : `令直線的斜率等於 ${target}`);
+  };
 
   const axes = () => {
     let s = '';
@@ -48,8 +66,9 @@ export function mount(stage, cfg, ctx) {
     }
     let extra = '';
     let text = '';
+    let vx = 0;
     if (quad) {
-      const vx = -b / (2 * a);
+      vx = -b / (2 * a);
       const vy = f(vx);
       extra = `<circle cx="${px(vx)}" cy="${py(vy)}" r="5" class="centroid"/>`;
       const disc = b * b - 4 * a * c;
@@ -58,6 +77,12 @@ export function mount(stage, cfg, ctx) {
       text = `斜率 ${a}，y 軸截距 ${b}${a === 0 ? '（水平線）' : ''}`;
     }
     svg.innerHTML = `${axes()}<polyline points="${pts.join(' ')}" class="curve"/>${extra}`;
+    const pass = quad ? Math.abs(vx - target) < 0.15 : a === target;
+    if (pass && !roundDone) {
+      roundDone = true;
+      hud.hit();
+      if (hud.done < 4) window.setTimeout(newTarget, 600);
+    }
     fb.className = 'game-feedback';
     fb.innerHTML = `<b>y = ${quad ? `${a}x² + ${b}x + ${c}` : `${a}x + ${b}`}</b><br>${text}`;
   };
@@ -88,6 +113,7 @@ export function mount(stage, cfg, ctx) {
     });
   });
 
+  newTarget();
   draw();
   note(ctx, quad ? 'a 影響開口方向，對稱軸是 x = −b/2a。' : 'y = ax + b：a 是斜率，b 是與 y 軸的交點。', '');
 }

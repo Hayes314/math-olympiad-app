@@ -672,3 +672,51 @@ p { margin: 0 0 10px; }
   padding: 2px 7px;
   pointer-events: none;
 }
+
+/* ---------- 遊戲 HUD ---------- */
+
+.game-stage { position: relative; }
+.hud { margin-bottom: 12px; }
+.hud-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: .82rem; }
+.hud-task { color: var(--ink-2); font-weight: 600; }
+.hud-stats { white-space: nowrap; color: var(--ink-3); }
+.hud-stats b { color: var(--brand); font-size: .95rem; }
+.hud-stats em { font-style: normal; color: var(--warn); font-size: .74rem; margin-left: 4px; }
+.hud-bar { height: 6px; background: #e6eaf3; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.hud-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #4c6ef5, #12b886); transition: width .25s ease; }
+
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(245, 246, 250, .86);
+  border-radius: 12px;
+  z-index: 5;
+}
+.hud-overlay[hidden] { display: none; }
+.hud-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 26px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: hud-pop .25s ease;
+}
+@keyframes hud-pop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.hud-stars { font-size: 1.5rem; letter-spacing: 4px; color: var(--warn); }
+.hud-done { margin: 8px 0 14px; font-size: .88rem; color: var(--ink-2); }
+
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confetti-fall .95s ease-in forwards;
+}
+@keyframes confetti-fall {
+  to { transform: translateY(190px) rotate(560deg); opacity: 0; }
+}

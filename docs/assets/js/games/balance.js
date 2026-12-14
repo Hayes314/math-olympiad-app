@@ -1,6 +1,7 @@
 // 天平遊戲：加減橙，令天平平衡
 
-import { h, note } from './util.js';
+import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   let ratio = Number(cfg.ratio) || 3;
@@ -25,6 +26,25 @@ export function mount(stage, cfg, ctx) {
   const svg = stage.querySelector('#bal-svg');
   const countEl = stage.querySelector('#bal-count');
   const fb = stage.querySelector('#bal-fb');
+  let roundDone = false;
+
+  const hud = createHud(stage, {
+    total: 5,
+    onRestart() {
+      ratio = 2 + ctx.rng.int(0, 2);
+      oranges = 0;
+      roundDone = false;
+      draw();
+    },
+  });
+  hud.task('加橙，令天平平衡');
+
+  const newRound = () => {
+    ratio = 2 + ctx.rng.int(0, 2);
+    oranges = 0;
+    roundDone = false;
+    draw();
+  };
 
   const draw = () => {
     const tilt = Math.max(-13, Math.min(13, (oranges - ratio) * 3.5));
@@ -54,6 +74,11 @@ export function mount(stage, cfg, ctx) {
     if (oranges === ratio) {
       fb.textContent = `✓ 平衡了！1 個${item} = ${ratio} 個${unit}。`;
       fb.className = 'game-feedback ok';
+      if (!roundDone) {
+        roundDone = true;
+        hud.hit();
+        if (hud.done < 5) window.setTimeout(newRound, 650);
+      }
     } else if (oranges > ratio) {
       fb.textContent = `右邊太重，拿走一些${unit}。`;
       fb.className = 'game-feedback bad';

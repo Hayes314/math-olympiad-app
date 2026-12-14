@@ -1,6 +1,7 @@
 // 數線：拖動點，看絕對值與距離
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const mode = cfg.mode === 'inequality' ? 'inequality' : 'absolute';
@@ -21,6 +22,22 @@ export function mount(stage, cfg, ctx) {
 
   const svg = stage.querySelector('#nl-svg');
   const fb = stage.querySelector('#nl-fb');
+  let target = 5;
+  let roundDone = false;
+  const hud = createHud(stage, {
+    total: 4,
+    onRestart() {
+      newTarget();
+    },
+  });
+  const newTarget = () => {
+    let guard = 0;
+    do {
+      target = 1 + ctx.rng.int(0, 7);
+    } while (Math.abs(a) === target && guard++ < 30);
+    roundDone = false;
+    hud.task(mode === 'inequality' ? `令陰影覆蓋 ${target} 個整數` : `令 |a| = ${target}`);
+  };
   const X = (v) => 40 + ((v + 10) / 20) * 320;
   const Y = 90;
 
@@ -41,9 +58,19 @@ export function mount(stage, cfg, ctx) {
     if (mode === 'inequality') {
       const count = Math.max(0, 10 - Math.max(a, 1) + 1);
       fb.innerHTML = `x ≥ ${a}：由 ${a} 開始向右，1 到 10 之中有 <b>${count}</b> 個整數。`;
+      if (count === target && !roundDone) {
+        roundDone = true;
+        hud.hit();
+        if (hud.done < 4) window.setTimeout(newTarget, 500);
+      }
     } else {
       const dist = Math.abs(a - b);
       fb.innerHTML = `a = ${a}，b = ${b}<br>|a| = ${Math.abs(a)}，|b| = ${Math.abs(b)}，兩點距離 = <b>${dist}</b>`;
+      if (Math.abs(a) === target && !roundDone) {
+        roundDone = true;
+        hud.hit();
+        if (hud.done < 4) window.setTimeout(newTarget, 500);
+      }
     }
   };
 
@@ -62,6 +89,7 @@ export function mount(stage, cfg, ctx) {
     });
   }
 
+  newTarget();
   draw();
   note(ctx, '|x − a| 就是 x 與 a 在數線上的距離。', '');
 }

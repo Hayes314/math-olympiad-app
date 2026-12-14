@@ -45,6 +45,8 @@ test('每個遊戲都載入得成功並有內容', () => {
       note: (t) => { noteText = t; },
     });
     assert.ok(stage.textContent.trim().length > 0, `${kind} 沒有內容`);
+    if (kind !== 'quickfire') assert.ok(stage.querySelector('.hud'), `${kind} 缺 HUD`);
+    if (kind !== 'quickfire') assert.ok(stage.querySelector('.hud-task').textContent.includes('任務'), `${kind} 缺任務`);
     assert.ok(!stage.textContent.includes('載入失敗'), `${kind} 載入失敗`);
     stage.remove();
   }

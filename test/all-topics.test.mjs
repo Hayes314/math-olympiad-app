@@ -11,6 +11,16 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   for (const t of JSON.parse(readFileSync(new URL(f, dir), 'utf8'))) topics.push(t);
 }
 
+test('每課題 8 題練習不出現重複題目', () => {
+  for (const t of topics) {
+    for (const seed of [1, 42]) {
+      const quiz = new Quiz({ topic: t, count: 8, seed, mcqRatio: 0 });
+      const keys = quiz.questions.map((q) => q.key);
+      assert.equal(new Set(keys).size, keys.length, `${t.id} 出現重複題目`);
+    }
+  }
+});
+
 test('全部課題：每題都出得成、答得對、圖畫得出', () => {
   assert.equal(topics.length, 121);
   let count = 0;

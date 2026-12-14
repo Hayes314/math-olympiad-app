@@ -2,6 +2,7 @@
 
 import { buildQuestion } from '../template.js';
 import { check } from '../grade.js';
+import { beep } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const total = Number(cfg.count) || 5;
@@ -66,8 +67,10 @@ export function mount(stage, cfg, ctx) {
     input.hidden = true;
     submit.hidden = true;
     restart.hidden = false;
-    fb.textContent = score === qs.length ? '全對，太厲害了！' : '再試一次，看看能不能全對。';
+    const stars = score === qs.length ? '★★★' : score >= qs.length * 0.6 ? '★★☆' : '★☆☆';
+    fb.textContent = `${stars} ${score === qs.length ? '全對，太厲害了！' : '再試一次，看看能不能全對。'}`;
     fb.className = 'game-feedback ok';
+    beep(880, 0.12, 'sine', 0.05);
   };
 
   const evaluate = () => {
@@ -81,6 +84,7 @@ export function mount(stage, cfg, ctx) {
       score++;
       fb.textContent = '✓ 正確';
       fb.className = 'game-feedback ok';
+      beep(720, 0.07, 'triangle', 0.04);
     } else {
       fb.textContent = `✗ 正確答案：${q.answer}`;
       fb.className = 'game-feedback bad';

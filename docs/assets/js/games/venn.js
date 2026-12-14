@@ -1,6 +1,7 @@
 // 文氏圖：兩量容斥
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   let A = 18;
@@ -21,6 +22,22 @@ export function mount(stage, cfg, ctx) {
 
   const svg = stage.querySelector('#vn-svg');
   const fb = stage.querySelector('#vn-fb');
+  let target = 25;
+  let roundDone = false;
+  const hud = createHud(stage, {
+    total: 3,
+    onRestart() {
+      newTarget();
+    },
+  });
+  const newTarget = () => {
+    let guard = 0;
+    do {
+      target = 10 + ctx.rng.int(0, 18);
+    } while (A + B - both === target && guard++ < 30);
+    roundDone = false;
+    hud.task(`令「至少一樣」等於 ${target} 人`);
+  };
 
   const draw = () => {
     both = Math.min(both, A, B);
@@ -41,6 +58,11 @@ export function mount(stage, cfg, ctx) {
     fb.innerHTML =
       `至少一樣 = ${A} + ${B} − ${both} = <b>${union}</b><br>` +
       `只喜歡 A = ${onlyA}，只喜歡 B = ${onlyB}，兩樣都不喜歡 = ${total} − ${union} = <b>${neither}</b>`;
+    if (union === target && !roundDone) {
+      roundDone = true;
+      hud.hit();
+      if (hud.done < 3) window.setTimeout(newTarget, 600);
+    }
   };
 
   for (const [id, vid, set] of [
@@ -56,6 +78,7 @@ export function mount(stage, cfg, ctx) {
     });
   }
 
+  newTarget();
   draw();
   note(ctx, '先加兩圈，重疊的部分被算了兩次，所以要減一次。', '');
 }

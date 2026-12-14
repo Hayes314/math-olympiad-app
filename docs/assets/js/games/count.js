@@ -1,6 +1,7 @@
 // 數圖形：拉動點數，看線段／角怎樣增加
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const mode = cfg.mode === 'angles' ? 'angles' : 'segments';
@@ -16,6 +17,8 @@ export function mount(stage, cfg, ctx) {
       <span class="game-meta" id="ct-n">4</span>
     </div>
     <div class="game-row game-center">
+      <input id="ct-answer" type="text" inputmode="numeric" placeholder="你數到幾個？" aria-label="答案">
+      <button class="btn" id="ct-check" type="button">檢查</button>
       <button class="btn subtle" id="ct-reveal" type="button">顯示算法</button>
     </div>
     <div class="game-feedback" id="ct-fb" role="status"></div>
@@ -25,6 +28,17 @@ export function mount(stage, cfg, ctx) {
   const range = stage.querySelector('#ct-range');
   const nEl = stage.querySelector('#ct-n');
   const fb = stage.querySelector('#ct-fb');
+  const answerEl = stage.querySelector('#ct-answer');
+  const hud = createHud(stage, {
+    total: 5,
+    onRestart() {
+      n = 4;
+      range.value = '4';
+      revealed = false;
+      draw();
+    },
+  });
+  hud.task(mode === 'angles' ? '數出正確的角數' : '數出正確的線段數');
 
   const total = () => (n * (n - 1)) / 2;
 
@@ -51,6 +65,27 @@ export function mount(stage, cfg, ctx) {
       fb.textContent = `你估有幾${mode === 'angles' ? '個角' : '條線段'}？`;
     }
   };
+
+  stage.querySelector('#ct-check').addEventListener('click', () => {
+    const v = Number(answerEl.value.trim());
+    if (!answerEl.value.trim()) return;
+    if (v === total()) {
+      fb.textContent = `✓ 正確，是 ${total()} 個！`;
+      fb.className = 'game-feedback ok';
+      hud.hit();
+      answerEl.value = '';
+      if (hud.done < 5) {
+        n = 2 + ctx.rng.int(0, 5);
+        range.value = String(n);
+        revealed = false;
+        draw();
+      }
+    } else {
+      fb.textContent = '✗ 再數一次，試試「先數基本，再數組合」。';
+      fb.className = 'game-feedback bad';
+      hud.miss();
+    }
+  });
 
   stage.querySelector('#ct-reveal').addEventListener('click', () => {
     revealed = !revealed;

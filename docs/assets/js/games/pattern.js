@@ -1,6 +1,7 @@
 // 數列規律：找出下一個數
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const mode = cfg.mode === 'period' ? 'period' : 'sequence';
@@ -21,6 +22,13 @@ export function mount(stage, cfg, ctx) {
   const termsEl = stage.querySelector('#pt-terms');
   const input = stage.querySelector('#pt-input');
   const fb = stage.querySelector('#pt-fb');
+  const hud = createHud(stage, {
+    total: 5,
+    onRestart() {
+      gen();
+    },
+  });
+  hud.task('答對 5 條數列');
 
   const gen = () => {
     fb.textContent = '';
@@ -48,9 +56,13 @@ export function mount(stage, cfg, ctx) {
     if (Number(v) === answer) {
       fb.textContent = '✓ 答對了！';
       fb.className = 'game-feedback ok';
+      hud.hit();
+      if (hud.done < 5) window.setTimeout(gen, 800);
+      else input.disabled = true;
     } else {
       fb.textContent = `✗ 正確答案是 ${answer}，再想想。`;
       fb.className = 'game-feedback bad';
+      hud.miss();
     }
   };
 

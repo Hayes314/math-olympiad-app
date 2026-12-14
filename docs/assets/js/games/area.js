@@ -1,6 +1,7 @@
 // 面積與周長：拉動底和高，看方格
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const shape = cfg.shape === 'triangle' ? 'triangle' : cfg.shape === 'parallelogram' ? 'parallelogram' : 'rect';
@@ -19,6 +20,32 @@ export function mount(stage, cfg, ctx) {
 
   const svg = stage.querySelector('#ar-svg');
   const fb = stage.querySelector('#ar-fb');
+  let target = 0;
+  let roundDone = false;
+
+  const areaOf = (ww, hh) => (shape === 'triangle' ? (ww * hh) / 2 : ww * hh);
+  const hud = createHud(stage, {
+    total: 4,
+    onRestart() {
+      newTarget();
+    },
+  });
+
+  const newTarget = () => {
+    let ww = 2 + ctx.rng.int(0, 8);
+    let hh = 2 + ctx.rng.int(0, 6);
+    if (shape === 'triangle' && (ww * hh) % 2 === 1) hh += 1;
+    target = areaOf(ww, hh);
+    let guard = 0;
+    while (target === areaOf(w, h) && guard++ < 30) {
+      ww = 2 + ctx.rng.int(0, 8);
+      hh = 2 + ctx.rng.int(0, 6);
+      if (shape === 'triangle' && (ww * hh) % 2 === 1) hh += 1;
+      target = areaOf(ww, hh);
+    }
+    roundDone = false;
+    hud.task(`令面積等於 ${target}`);
+  };
 
   const draw = () => {
     const U = Math.min(40, 300 / Math.max(w, 8));
@@ -40,6 +67,11 @@ export function mount(stage, cfg, ctx) {
     }
     svg.innerHTML = `${dots}${shapeEl}`;
     const area = shape === 'triangle' ? (w * h) / 2 : w * h;
+    if (area === target && !roundDone) {
+      roundDone = true;
+      hud.hit();
+      if (hud.done < 4) window.setTimeout(newTarget, 600);
+    }
     const per = shape === 'rect' ? 2 * (w + h) : null;
     fb.className = 'game-feedback ok';
     fb.innerHTML =
@@ -61,6 +93,7 @@ export function mount(stage, cfg, ctx) {
     draw();
   });
 
+  newTarget();
   draw();
   note(ctx, '面積單位是「平方」，周長單位是「長度」。', '');
 }

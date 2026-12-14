@@ -1,6 +1,7 @@
 // 方塊堆疊：加減層數，數方塊
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 const U = 26;
 const K = 0.866;
@@ -27,6 +28,26 @@ export function mount(stage, cfg, ctx) {
   const svg = stage.querySelector('#cb-svg');
   const controls = stage.querySelector('#cb-controls');
   const fb = stage.querySelector('#cb-fb');
+  let target = 0;
+  let roundDone = false;
+
+  const newTarget = () => {
+    let guard = 0;
+    do {
+      target = 3 + ctx.rng.int(0, cols * 3);
+    } while (target === heights.reduce((a, b) => a + b, 0) && guard++ < 30);
+    roundDone = false;
+    hud.task(`堆出 ${target} 個小正方體`);
+  };
+
+  const hud = createHud(stage, {
+    total: 5,
+    onRestart() {
+      heights = Array.from({ length: cols }, (_, i) => 1 + (i % 2));
+      newTarget();
+      draw();
+    },
+  });
 
   const draw = () => {
     const maxH = Math.max(...heights);
@@ -54,10 +75,16 @@ export function mount(stage, cfg, ctx) {
       });
     });
     const total = heights.reduce((a, b) => a + b, 0);
+    if (total === target && !roundDone) {
+      roundDone = true;
+      hud.hit();
+      if (hud.done < 5) window.setTimeout(newTarget, 500);
+    }
     fb.className = 'game-feedback ok';
     fb.innerHTML = `一共 <b>${total}</b> 個小正方體（${heights.join(' + ')}）。<br>從上往下看，每一直行分別有 ${heights.join('、')} 個。`;
   };
 
+  newTarget();
   draw();
   note(ctx, '被壓住的方塊也要算；俯視圖標數字最不容易漏。', '');
 }

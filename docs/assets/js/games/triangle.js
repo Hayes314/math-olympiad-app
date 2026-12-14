@@ -1,6 +1,7 @@
 // 三角形：拖動頂點，看內角和與重心
 
 import { note } from './util.js';
+import { createHud } from './hud.js';
 
 export function mount(stage, cfg, ctx) {
   const showCentroid = cfg.mode !== 'angles';
@@ -16,6 +17,23 @@ export function mount(stage, cfg, ctx) {
 
   const svg = stage.querySelector('#tg-svg');
   const fb = stage.querySelector('#tg-fb');
+  let target = 60;
+  let roundDone = false;
+  const hud = createHud(stage, {
+    total: 4,
+    onRestart() {
+      newTarget();
+      draw();
+    },
+  });
+  const newTarget = () => {
+    let guard = 0;
+    do {
+      target = 35 + ctx.rng.int(0, 15) * 5;
+    } while (Math.abs(angleAt(pts[0], pts[1], pts[2]) - target) <= 5 && guard++ < 30);
+    roundDone = false;
+    hud.task(`令左下角的角大約 ${target}°（±5°）`);
+  };
 
   const angleAt = (p, q, r) => {
     const v1 = [q[0] - p[0], q[1] - p[1]];
@@ -45,6 +63,11 @@ export function mount(stage, cfg, ctx) {
     fb.innerHTML =
       `三個角：${angles.map((a) => a.toFixed(0)).join('°、')}°　合計 <b>${angles.reduce((x, y) => x + y, 0).toFixed(0)}°</b>` +
       (showCentroid ? '<br>三條中線交於重心（橙點）。' : '');
+    if (Math.abs(angles[0] - target) <= 5 && !roundDone) {
+      roundDone = true;
+      hud.hit();
+      if (hud.done < 4) window.setTimeout(newTarget, 700);
+    }
 
     svg.innerHTML = `
       <polygon points="${pts.map((p) => p.join(',')).join(' ')}" class="tri-shape"/>
@@ -100,6 +123,7 @@ export function mount(stage, cfg, ctx) {
     });
   };
 
+  newTarget();
   draw();
   note(ctx, '三角形內角和是 180°，與形狀無關。', '');
 }
