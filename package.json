@@ -1,6 +1,6 @@
 {
   "name": "math-olympiad-app",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "香港小一至中三奧數練習 App（純前端）",
@@ -9,7 +9,8 @@
     "test": "node --test test/*.test.mjs",
     "validate": "node tools/validate-content.mjs --all && node tools/validate-lessons.mjs --all",
     "build": "node tools/build-curriculum.mjs && node tools/build-games.mjs",
-    "build:games": "node tools/build-games.mjs"
+    "build:games": "node tools/build-games.mjs",
+    "audit": "node tools/audit-params.mjs"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4"
